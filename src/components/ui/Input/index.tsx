@@ -43,8 +43,7 @@ const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
       )}
       <div
         className={[
-          'flex min-h-11 w-full items-center gap-2 rounded-lg border bg-white px-3 transition-colors',
-          'focus-within:border-[#164ADE] focus-within:ring-2 focus-within:ring-[#164ADE]/20',
+          'flex min-h-11 w-full items-center gap-2  px-3 transition-colors',
           error ? 'border-red-600' : 'border-slate-300',
           disabled ? 'cursor-not-allowed bg-slate-100 opacity-60' : '',
         ].filter(Boolean).join(' ')}

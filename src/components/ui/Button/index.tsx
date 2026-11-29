@@ -19,6 +19,7 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 
 }
 
+
 const variantClasses: Record<ButtonVariant, string> = {
   primary: 'bg-[#164ADE] text-white text-xs ',
   secondary: 'bg-[#D0DBF8] text-black text-xs font-normal ',
