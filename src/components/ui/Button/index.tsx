@@ -1,4 +1,5 @@
 import { forwardRef, type ButtonHTMLAttributes, type ReactNode } from 'react';
+import { Link as RouterLink, type LinkProps as RouterLinkProps } from 'react-router-dom';
 
 export type ButtonVariant = 'primary' | 'secondary' | 'outline' | 'ghost' | 'danger';
 export type ButtonSize = 'sm' | 'md' | 'lg' | 'icon';
@@ -16,7 +17,8 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   leftIcon?: ReactNode;
   /** Optional content placed after the button label. */
   rightIcon?: ReactNode;
-
+  /** Route to navigate to; renders the button as a React Router link. */
+  Link?: string;
 }
 
 
@@ -47,6 +49,7 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button(
     disabled = false,
     leftIcon,
     rightIcon,
+    Link,
     type = 'button',
     ...props
   },
@@ -54,23 +57,18 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button(
 ) {
   const isDisabled = disabled || loading;
 
-  return (
-    <button
-      {...props}
-      ref={ref}
-      type={type}
-      disabled={isDisabled}
-      aria-busy={loading || undefined}
-      className={[
-        'inline-flex shrink-0 items-center justify-center font-semibold transition-colors',
-        'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2',
-        'disabled:pointer-events-none disabled:opacity-50',
-        variantClasses[variant],
-        sizeClasses[size],
-        fullWidth ? 'w-full' : '',
-        className,
-      ].filter(Boolean).join(' ')}
-    >
+  const classes = [
+    'inline-flex shrink-0 items-center justify-center font-semibold transition-colors',
+    'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2',
+    'disabled:pointer-events-none disabled:opacity-50',
+    variantClasses[variant],
+    sizeClasses[size],
+    fullWidth ? 'w-full' : '',
+    className,
+  ].filter(Boolean).join(' ');
+
+  const content = (
+    <>
       {loading ? (
         <span
           aria-hidden="true"
@@ -87,6 +85,34 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button(
           {rightIcon}
         </span>
       ) : null}
+    </>
+  );
+
+  if (Link) {
+    return (
+      <RouterLink
+        {...(props as unknown as RouterLinkProps)}
+        to={Link}
+        aria-busy={loading || undefined}
+        aria-disabled={isDisabled || undefined}
+        tabIndex={isDisabled ? -1 : props.tabIndex}
+        className={classes}
+      >   
+        {content}
+      </RouterLink>
+    );
+  }
+
+  return (
+    <button
+      {...props}
+      ref={ref}
+      type={type}
+      disabled={isDisabled}
+      aria-busy={loading || undefined}
+      className={classes}
+    >
+      {content}
     </button>
   );
 });

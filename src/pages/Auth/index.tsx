@@ -90,10 +90,3 @@ export function Auth({ mode }: AuthProps) {
   )
 }
 
-export function LoginPage() {
-  return <Auth mode="login" />
-}
-
-export function SignUpPage() {
-  return <Auth mode="signup" />
-}

@@ -1,8 +1,12 @@
 import { Route, Routes } from "react-router-dom";
+
 import { MainLayout } from "../layouts/MainLayout";
 import { AboutPage, NotFoundPage } from "../pages";
-import { LoginPage, SignUpPage } from "../pages/Auth";
 import Home from "../pages/Home";
+import { LoginPage } from "../pages/Auth/Login";
+import {SignUpPage}  from "../pages/Auth/Signup";
+
+
 
 export function AppRoutes() {
   return (
@@ -13,7 +17,7 @@ export function AppRoutes() {
         <Route path="login" element={<LoginPage />} />
         <Route path="signup" element={<SignUpPage />} />
         <Route path="*" element={<NotFoundPage />} />
-        <Route index element={<Home />} />
+        <Route path="/home" element={<Home />} />
       </Route>
     </Routes>
   );
