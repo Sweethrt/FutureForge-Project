@@ -4,15 +4,12 @@ import { KlinqIcon } from "../../assets/icons/klinq";
 import Button from "../ui/Button";
 
 export function Header() {
-  const isHome = useLocation().pathname === "/home";
-  const isSignup = useLocation().pathname === "/signup";
-  const isLogin = useLocation().pathname === "/login";
-
-
-
-  
+const { pathname } = useLocation();
+const isHome = pathname === "/";
+const isSignup = pathname === "/signup";
+const isLogin = pathname === "/login";
   return (
-    <header className="border border-slate-300 bg-white w-[90%] mx-auto rounded-2xl h-[55px]">
+    <header className="border border-slate-300 bg-white w-[90%] mx-auto rounded-2xl p-4 sticky top-1 z-50">
       <nav className="flex flex-row items-center justify-between h-full px-10">
         <div className="flex items-center gap-2">
           <KlinqIcon color="blue" />

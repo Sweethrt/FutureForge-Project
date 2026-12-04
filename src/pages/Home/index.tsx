@@ -1,89 +1,57 @@
-import { DentistryIcon } from "../../assets/icons/dentistry";
-import { EntIcon } from "../../assets/icons/ent";
-import { EyeIcon } from "../../assets/icons/eye";
-import { FertilityIcon } from "../../assets/icons/fertility";
-import { GenmedIcon } from "../../assets/icons/genmed";
+import { useState, type FormEvent } from "react";
 import { LocationIcon } from "../../assets/icons/location";
-import { PediatricIcon } from "../../assets/icons/pediatric";
 import { RightarrowIcon } from "../../assets/icons/rightarrow";
 import { SearchIcon } from "../../assets/icons/search";
 import { KliniqNotice } from "../../components/layout/Kliniqnotice";
 import Button from "../../components/ui/Button";
 import Input from "../../components/ui/Input";
+import { clinics, localGovernments, specialities, steps } from "./data";
+import { SearchEmptyState } from "./SearchEmptyState";
+import { SearchResults } from "./SearchResults";
+import { ClinicDetails } from "./ClinicDetails";
 
 const Home = () => {
-  const specialities = [
-    {
-      title: "Paediatric",
-      description: "For babies and children",
-      icon: <PediatricIcon />,
-    },
-    {
-      title: "Dentistry",
-      description: "Teeth and gums",
-      icon: <DentistryIcon />,
-    },
-    {
-      title: "ENT (Ear, Nose and Throat)",
-      description: "Ear, nose and throat care",
-      icon: <EntIcon />,
-    },
-    {
-      title: "Fertility clinic",
-      description: "Help with getting pregnant",
-      icon: <FertilityIcon />,
-    },
-    {
-      title: "General Medicine",
-      description: "Everyday health problems",
-      icon: <GenmedIcon />,
-    },
-    {
-      title: "Eye Clinic (Ophthalmology)",
-      description: "Eye tests and eye care",
-      icon: <EyeIcon />,
-    },
-  ];
-  const steps = [
-    {
-      title: "Find a clinic",
-      description: "Search by area or speciality and compare opening hours",
-    },
-    {
-      title: "Book an appointment",
-      description: "Pick a time slot that works for you",
-    },
-    {
-      title: "Get treated",
-      description: "Visit the clinic and receive your care",
-    },
-  ];
+  const [clinicQuery, setClinicQuery] = useState("");
+  const [locationQuery, setLocationQuery] = useState("");
+  const [searched, setSearched] = useState(false);
+  const [selectedClinic, setSelectedClinic] = useState<(typeof clinics)[number] | null>(null);
+  const matchingClinics = clinics.filter((clinic) => {
+    const clinicText = `${clinic.name} ${clinic.specialties.join(" ")}`.toLowerCase();
+    const query = clinicQuery.trim().toLowerCase();
+    const shortQuery = query.split("(")[0].trim();
+    const matchesClinic = !query || clinicText.includes(query) || clinicText.includes(shortQuery);
+    return matchesClinic && clinic.location.toLowerCase().includes(locationQuery.trim().toLowerCase());
+  });
+  const clearSearch = () => {
+    setClinicQuery("");
+    setLocationQuery("");
+    setSearched(false);
+  };
+  const searchBySpecialty = (specialty: string) => {
+    setClinicQuery(specialty);
+    setLocationQuery("");
+    setSearched(true);
+  };
+  const searchByLocation = (location: string) => {
+    setClinicQuery("");
+    setLocationQuery(location);
+    setSearched(true);
+  };
+  const updateClinicQuery = (value: string) => {
+    setClinicQuery(value);
+    if (!value.trim() && !locationQuery.trim()) setSearched(false);
+  };
+  const updateLocationQuery = (value: string) => {
+    setLocationQuery(value);
+    if (!value.trim() && !clinicQuery.trim()) setSearched(false);
+  };
 
-  const lowerbuttons = [
-    { id: 1, label: "Agege" },
-    { id: 2, label: "Ajeromi-ifelodun" },
-    { id: 3, label: "Alimosho" },
-    { id: 4, label: "Amuwo-Odofin" },
-    { id: 5, label: "Apapa" },
-    { id: 6, label: "Badagry" },
-    { id: 7, label: "Epe" },
-    { id: 8, label: "Eti-Osa" },
-    { id: 9, label: "Ibeju-Lekki" },
-    { id: 10, label: "Ifako-Ijaye" },
-    { id: 11, label: "Ikeja" },
-    { id: 12, label: "Ikorodu" },
-    { id: 13, label: "Kosofe" },
-    { id: 14, label: "Lagos-Island" },
-    { id: 15, label: "Lagos Mainland" },
-    { id: 16, label: "Mushin" },
-    { id: 17, label: "Ojo" },
-    { id: 18, label: "Oshodi-Isolo" },
-    { id: 19, label: "Shomolu" },
-    { id: 20, label: "Surulere" },
-  ];
+  if (selectedClinic) {
+    return <ClinicDetails clinic={selectedClinic} onBack={() => setSelectedClinic(null)} />;
+  }
 
   return (
-    <div className="h-screen w-[90%] mx-auto bg-[#FDFEFF]">
+    <div className="w-[90%] mx-auto bg-[#FDFEFF]">
       <div className="w-[90%] mx-auto ">
         <div className="gap-5 flex flex-col ">
           <h1 className="text-[#0B1B4D] font-bold text-4xl">
@@ -96,19 +64,23 @@ const Home = () => {
           </p>
           <KliniqNotice />
         </div>
-        <div className="w-[100%] h-[50px] border rounded-3xl mt-8 items-center flex gap-5 px-3 mb-10 ">
+        <form onSubmit={(event: FormEvent<HTMLFormElement>) => { event.preventDefault(); setSearched(true); }} className="w-[100%] h-[50px] border rounded-3xl mt-8 items-center flex gap-5 px-3 mb-10 ">
           <div className="flex flex-row items-center w-[45%] ">
             <SearchIcon />
-            <Input placeholder="Search clinic or specialty" />
+            <Input placeholder="Search clinic or specialty" value={clinicQuery} onChange={(event) => updateClinicQuery(event.target.value)} />
           </div>
           <div className="flex flex-row items-center w-[45%] h-[25px]  border-l-2 border-[#C3C9D1] px-2">
             <LocationIcon />
-            <Input placeholder="Location: all of Lagos" />
+            <Input placeholder="Location: all of Lagos" value={locationQuery} onChange={(event) => updateLocationQuery(event.target.value)} />
           </div>
           <div>
-            <Button variant="ghost">Search</Button>
+            <Button type="submit" variant="ghost">Search</Button>
           </div>
-        </div>
+        </form>
+        {searched && (matchingClinics.length === 0
+          ? <SearchEmptyState onClear={clearSearch} />
+          : <SearchResults clinics={matchingClinics} onSelect={setSelectedClinic} />)}
+        {!searched && <>
         <div className="mx-auto flex flex-row items-center justify-between pb-5">
           <h1 className="text-2xl font-bold">Find by speciality</h1>
           <div className="flex flex-row">
@@ -120,6 +92,7 @@ const Home = () => {
           {specialities.map((item) => (
             <Button
               key={item.title}
+              onClick={() => searchBySpecialty(item.title)}
               className="w-[15%] h-[150px] justify-normal gap-2 bg-transparent border border-[#C3C9D1] whitespace-normal"
             >
               <div className="flex flex-col gap-y-0">
@@ -136,6 +109,7 @@ const Home = () => {
             </Button>
           ))}
         </div>
+        </>}
         <h1 className="text-2xl mb-5">
           <strong>How it works</strong>
         </h1>
@@ -155,19 +129,22 @@ const Home = () => {
             </Button>
           ))}
         </div>
+        {!searched && <>
         <h1 className="text-xl">LOCAL GOVERNMENT, A TO Z</h1>
         <div className="flex flex-row flex-wrap w-[100%]  justify-between gap-x-4 gap-y-10 mt-8 pb-10">
-          {lowerbuttons.map((btn) => (
-            <div key={btn.id} className="w-[19%] ">
+          {localGovernments.map((label) => (
+            <div key={label} className="w-[19%] ">
               <Button
+                onClick={() => searchByLocation(label)}
                 className="w-full h-[70px] text-black bg-[#F4F9FD] text-xl border font-thin"
                 variant="outline"
               >
-                {btn.label}
+                {label}
               </Button>
             </div>
           ))}
         </div>
+        </>}
       </div>
     </div>
   );
