@@ -1,27 +1,23 @@
 import { useState, type FormEvent } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 // import Home from "../../Home"
 
 export function LoginPage() {
+  const location = useLocation();
+  const navigate = useNavigate();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    localStorage.setItem("futureforge-authenticated", "true");
+    navigate((location.state as { from?: string } | null)?.from ?? "/", { replace: true });
     // console.log(isLogin ? 'Login submitted' : 'Sign-up submitted', {
     //   name,
     //   email,
     //   password,
     // })
   }
-
-  function MultiplyAge(age: number) {
-    const year = 2000;
-    return age * year;
-  }
-
-  const result = MultiplyAge(2);
-  console.log(result);
 
   return (
     <section className="mx-auto max-w-md rounded-xl border border-slate-200 bg-white p-8 shadow-sm">
@@ -69,6 +65,7 @@ export function LoginPage() {
         New here?
         <Link
           to={"/signup"}
+          state={location.state}
           className="font-semibold text-slate-900 hover:underline"
         >
           Create an account

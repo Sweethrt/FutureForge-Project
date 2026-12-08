@@ -48,7 +48,7 @@ export function ClinicDetails({ clinic, onBack }: ClinicDetailsProps) {
               </div>
               <p className="mt-2 text-xs">{doctor.hours}</p>
               <p className="text-xs font-semibold">{doctor.fee} consultation fee. Pay at the clinic.</p>
-              <Link to="/signup" className="mt-4 flex h-10 items-center justify-center rounded-md bg-[#101f50] text-xs font-semibold text-white hover:bg-[#263b75]">
+              <Link to={`/booking?clinic=${encodeURIComponent(clinic.name)}&doctor=${encodeURIComponent(doctor.name)}`} className="mt-4 flex h-10 items-center justify-center rounded-md bg-[#101f50] text-xs font-semibold text-white hover:bg-[#263b75]">
                 Book
               </Link>
             </article>
@@ -56,13 +56,6 @@ export function ClinicDetails({ clinic, onBack }: ClinicDetailsProps) {
         </div>
       </section>
 
-      <aside className="mx-auto mt-6 max-w-md rounded-md border border-[#8d949c] bg-white p-4 text-xs">
-        <p className="uppercase tracking-wide text-[#687386]">Sign in to continue</p>
-        <p className="mt-1 text-sm font-bold text-[#111827]">Log in or sign up to book</p>
-        <p className="mt-1 text-[#687386]">You can choose your doctor and time slot after signing in.</p>
-        <Link to="/signup" className="mt-3 flex h-9 items-center justify-center rounded-md bg-[#101f50] font-semibold text-white">Sign up</Link>
-        <Link to="/login" className="mt-2 flex h-9 items-center justify-center rounded-md border border-[#101f50] font-semibold text-[#101f50]">Log in</Link>
-      </aside>
     </main>
   );
 }

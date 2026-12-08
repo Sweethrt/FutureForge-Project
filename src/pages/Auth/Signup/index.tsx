@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import Button from "../../../components/ui/Button";
 
 type FieldProps = {
@@ -33,10 +34,13 @@ function Field({ label, type = "text", placeholder, value, onChange, onBlur, err
 }
 
 export function SignUpPage() {
+  const location = useLocation();
+  const navigate = useNavigate();
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
+  const [name, setName] = useState("");
   const [touched, setTouched] = useState<Record<string, boolean>>({});
 
   const touch = (name: string) => setTouched((t) => ({ ...t, [name]: true }));
@@ -67,7 +71,10 @@ export function SignUpPage() {
     // Reveal all errors if the user submits too early
     setTouched({ email: true, phone: true, password: true, confirmPassword: true });
     if (!isValid) return;
-    // submit your form here
+    localStorage.setItem("futureforge-authenticated", "true");
+    const patientName = name.trim().split(/\s+/).filter(Boolean).slice(0, 2).join(" ");
+    localStorage.setItem("futureforge-name", patientName || "Patient");
+    navigate((location.state as { from?: string } | null)?.from ?? "/", { replace: true });
   };
 
 
@@ -76,12 +83,15 @@ export function SignUpPage() {
       <h1 className="text-3xl font-semibold text-[#000000]">
         Create your Account
       </h1>
+      <p className="text-sm text-slate-600">Create an account to continue booking your appointment.</p>
       <div className="flex flex-col gap-4 w-full ">
         <p>Full name</p>
         <div>
           <input
             type="text"
             placeholder="Inemesit Francis"
+            value={name}
+            onChange={(event) => setName(event.target.value)}
             className="border border-gray-300 w-full rounded-md py-2 px-4 focus:ring-2 focus:ring-blue-500 "
           />
         </div>
@@ -126,6 +136,7 @@ export function SignUpPage() {
 
       <Button type="submit">Create account</Button>
     </form>
+    <p className="text-sm text-slate-600">Already have an account? <Link to="/login" state={location.state} className="font-semibold text-blue-700">Log in</Link></p>
 
     </div>
   );

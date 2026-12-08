@@ -9,3 +9,50 @@ body {
   margin: 0;
   font-family: 'Roboto ', sans-serif;
 }
+
+body[data-theme="dark"] {
+  background: #0b1220;
+  color: #e2e8f0;
+}
+
+body[data-theme="dark"] .bg-white,
+body[data-theme="dark"] [class*="bg-[#FDFEFF]"],
+body[data-theme="dark"] [class*="bg-[#f4f9fd]"],
+body[data-theme="dark"] [class*="bg-[#F4F9FD]"],
+body[data-theme="dark"] .bg-slate-50,
+body[data-theme="dark"] .bg-slate-100 {
+  background-color: #172033 !important;
+}
+
+body[data-theme="dark"] h1,
+body[data-theme="dark"] h2,
+body[data-theme="dark"] h3,
+body[data-theme="dark"] h4,
+body[data-theme="dark"] p,
+body[data-theme="dark"] label,
+body[data-theme="dark"] dt,
+body[data-theme="dark"] dd,
+body[data-theme="dark"] address,
+body[data-theme="dark"] .text-slate-900,
+body[data-theme="dark"] .text-slate-800,
+body[data-theme="dark"] .text-slate-700,
+body[data-theme="dark"] .text-slate-600,
+body[data-theme="dark"] .text-slate-500,
+body[data-theme="dark"] .text-\[\#0B1B4D\],
+body[data-theme="dark"] .text-\[\#10224f\],
+body[data-theme="dark"] .text-\[\#202b36\] {
+  color: #e2e8f0 !important;
+}
+
+body[data-theme="dark"] input,
+body[data-theme="dark"] textarea,
+body[data-theme="dark"] select {
+  border-color: #475569;
+  background-color: #111827;
+  color: #e2e8f0;
+}
+
+body[data-theme="dark"] header {
+  border-color: #334155;
+  background-color: #111827;
+}

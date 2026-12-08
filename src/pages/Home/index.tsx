@@ -10,11 +10,26 @@ import { SearchEmptyState } from "./SearchEmptyState";
 import { SearchResults } from "./SearchResults";
 import { ClinicDetails } from "./ClinicDetails";
 
-const Home = () => {
+type Appointment = { clinic: string; doctor: string; specialty: string; date: string; time: string; fee: string; location: string; reference: string };
+
+function getAppointments(): Appointment[] {
+  try {
+    const appointments = JSON.parse(localStorage.getItem("futureforge-bookings") ?? "[]") as Appointment[];
+    if (appointments.length) return appointments;
+    const previousAppointment = localStorage.getItem("futureforge-upcoming-appointment");
+    return previousAppointment ? [JSON.parse(previousAppointment) as Appointment] : [];
+  } catch {
+    return [];
+  }
+}
+
+const Home = ({ dashboard = false }: { dashboard?: boolean }) => {
   const [clinicQuery, setClinicQuery] = useState("");
   const [locationQuery, setLocationQuery] = useState("");
   const [searched, setSearched] = useState(false);
   const [selectedClinic, setSelectedClinic] = useState<(typeof clinics)[number] | null>(null);
+  const [expandedAppointment, setExpandedAppointment] = useState<string | null>(null);
+  const appointments = getAppointments();
   const matchingClinics = clinics.filter((clinic) => {
     const clinicText = `${clinic.name} ${clinic.specialties.join(" ")}`.toLowerCase();
     const query = clinicQuery.trim().toLowerCase();
@@ -52,6 +67,19 @@ const Home = () => {
 
   return (
     <div className="w-[90%] mx-auto bg-[#FDFEFF]">
+      {dashboard && <section className="mb-6 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+        <p className="text-lg font-semibold text-blue-700">Welcome back, {localStorage.getItem("futureforge-name") || "Patient"}</p>
+        <h2 className="mt-2 font-bold text-[#10224f]">My appointments</h2>
+        {appointments.length === 0 ? <p className="mt-2 text-xs text-slate-600">No appointments booked yet. Find a clinic to book your first visit.</p> : <div className="mt-3 space-y-3">
+          {appointments.map((appointment) => <article key={appointment.reference} className="rounded-xl border border-slate-100 p-4">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div><h3 className="font-bold text-[#10224f]">{appointment.clinic}</h3><p className="mt-1 text-xs text-slate-600">{appointment.doctor} · {appointment.date} at {appointment.time}</p><span className="mt-2 inline-block rounded-full bg-blue-50 px-2 py-1 text-[10px] text-blue-800">● Booked</span></div>
+              <button type="button" onClick={() => setExpandedAppointment((current) => current === appointment.reference ? null : appointment.reference)} aria-expanded={expandedAppointment === appointment.reference} className="rounded-full border border-slate-200 px-4 py-2 text-xs font-semibold text-blue-700">{expandedAppointment === appointment.reference ? "Hide details ↑" : "View appointment ›"}</button>
+            </div>
+            {expandedAppointment === appointment.reference && <dl className="mt-4 grid gap-2 border-t border-slate-100 pt-4 text-xs sm:grid-cols-2"><div><dt className="text-slate-500">Doctor</dt><dd className="mt-1 font-medium">{appointment.doctor} · {appointment.specialty}</dd></div><div><dt className="text-slate-500">Clinic address</dt><dd className="mt-1 font-medium">{appointment.location}</dd></div><div><dt className="text-slate-500">Fee</dt><dd className="mt-1 font-medium">{appointment.fee}, payable at the clinic</dd></div><div><dt className="text-slate-500">Reference</dt><dd className="mt-1 font-medium">{appointment.reference}</dd></div></dl>}
+          </article>)}
+        </div>}
+      </section>}
       <div className="w-[90%] mx-auto ">
         <div className="gap-5 flex flex-col ">
           <h1 className="text-[#0B1B4D] font-bold text-4xl">
