@@ -1,7 +1,9 @@
 import { useState, type FormEvent } from "react";
 import { clinics } from "../../pages/Home/data";
+import { useNavigate } from "react-router-dom";
 
 export function AdminLoginPage() {
+  const navigate = useNavigate();
   const [clinic, setClinic] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -9,11 +11,12 @@ export function AdminLoginPage() {
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    navigate("/admin/today");
   }
 
   return (
-    <main className="box-border flex h-dvh w-full items-center justify-center overflow-hidden bg-[#f3f8fe] px-4 py-3 font-sans text-[#10224f]">
-      <section aria-labelledby="admin-login-heading" className="w-[50%] max-w-[200px] rounded-2xl border border-[#d9e4f5] bg-white p-5 shadow-sm sm:p-6">
+    <main className="box-border flex w-full items-center justify-center overflow-hidden  px-4 py-6 font-sans text-[#10224f]">
+      <section aria-labelledby="admin-login-heading" className="w-full max-w-[400px] rounded-2xl border border-[#d9e4f5] bg-white p-5 shadow-sm sm:p-6">
         <div className="mb-3 flex size-10 items-center justify-center rounded-full bg-[#eaf1ff] text-[#2451df]" aria-hidden="true">
           <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="1.7"><path d="M5 21V5a2 2 0 0 1 2-2h8l4 4v14H5Z"/><path d="M15 3v5h4M8 12h8M8 15h8M8 18h5"/></svg>
         </div>
@@ -27,7 +30,7 @@ export function AdminLoginPage() {
               <p className="text-xs font-bold">Clinic logins</p>
               <p className="mt-1 text-[11px] leading-4">Each clinic has its own login. Pick one to fill in the form.</p>
               <label className="sr-only" htmlFor="admin-clinic-select">Choose a clinic</label>
-              <select id="admin-clinic-select" value={clinic} onChange={(event) => setClinic(event.target.value)} className="mt-2 h-9 w-full rounded-md border border-[#dbe3f1] bg-white px-3 text-xs text-[#10224f] outline-none focus:border-[#3562ff] focus:ring-2 focus:ring-[#3562ff]/20">
+              <select id="admin-clinic-select" required value={clinic} onChange={(event) => setClinic(event.target.value)} className="mt-2 h-9 w-full rounded-md border border-[#dbe3f1] bg-white px-3 text-xs text-[#10224f] outline-none focus:border-[#3562ff] focus:ring-2 focus:ring-[#3562ff]/20">
                 <option value="">Choose a clinic</option>
                 {clinics.map((item) => <option key={item.name} value={item.name}>{item.name}</option>)}
               </select>
@@ -37,11 +40,11 @@ export function AdminLoginPage() {
 
         <form onSubmit={handleSubmit} className="mt-4 space-y-3">
           <label htmlFor="admin-work-email" className="block text-xs font-semibold">Work email</label>
-          <input id="admin-work-email" type="email" autoComplete="username" value={email} onChange={(event) => setEmail(event.target.value)} className="-mt-2 h-10 w-full rounded-md border border-[#dbe3f1] bg-white px-3 text-sm outline-none focus:border-[#3562ff] focus:ring-2 focus:ring-[#3562ff]/20" />
+          <input id="admin-work-email" type="email" required autoComplete="username" value={email} onChange={(event) => setEmail(event.target.value)} className="-mt-2 h-10 w-full rounded-md border border-[#dbe3f1] bg-white px-3 text-sm outline-none focus:border-[#3562ff] focus:ring-2 focus:ring-[#3562ff]/20" />
 
           <label htmlFor="admin-password" className="block text-xs font-semibold">Password</label>
           <div className="-mt-2 flex h-10 items-center rounded-md border border-[#dbe3f1] bg-white pr-3 focus-within:border-[#3562ff] focus-within:ring-2 focus-within:ring-[#3562ff]/20">
-            <input id="admin-password" type={showPassword ? "text" : "password"} autoComplete="current-password" value={password} onChange={(event) => setPassword(event.target.value)} className="h-full min-w-0 flex-1 rounded-md bg-transparent px-3 text-sm outline-none" />
+            <input id="admin-password" type={showPassword ? "text" : "password"} required autoComplete="current-password" value={password} onChange={(event) => setPassword(event.target.value)} className="h-full min-w-0 flex-1 rounded-md bg-transparent px-3 text-sm outline-none" />
             <button type="button" onClick={() => setShowPassword((show) => !show)} aria-pressed={showPassword} className="text-xs font-semibold text-[#2451df]">{showPassword ? "Hide" : "Show"}</button>
           </div>
 

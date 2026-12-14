@@ -8,13 +8,16 @@ import {SignUpPage}  from "../pages/Auth/Signup";
 import { BookingPage } from "../pages/Booking";
 import { DashboardPage } from "../pages/Dashboard";
 import AdminLoginPage from "../Admin/adminlogin";
+import { AdminPage } from "../Admin/AdminPage";
 
 
 
 export function AppRoutes() {
   return (
     <Routes>
+      <Route path="admin/*" element={<AdminPage />} />
       <Route element={<MainLayout />}>
+        <Route path="admin/login" element={<AdminLoginPage />} />
         {/* <Route index element={<HomePage />} /> */}
         <Route path="about" element={<AboutPage />} />
         <Route path="login" element={<LoginPage />} />
@@ -23,7 +26,6 @@ export function AppRoutes() {
         <Route path="dashboard" element={<DashboardPage />} />
         <Route path="*" element={<NotFoundPage />} />
         <Route index element={<Home />} />
-        <Route path="admin/login" element={<AdminLoginPage />} />
       </Route>
     </Routes>
   );
