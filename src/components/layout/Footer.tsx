@@ -37,10 +37,10 @@ import { KlinqIcon } from "../../assets/icons/klinq";
 
 export function Footer() {
   return (
-    <footer className="bg-[#0B1B4D] h-[250px]">
-      <section className="mx-auto max-w-[100%] px-6 py-6 text-sm text-slate-500 flex flex-col h-[200px] border-b border-gray-600">
-        <div className="flex flex-row gap-10 w-[90%] mx-auto h-[200px] mb-10">
-          <div className="flex flex-col gap-3 w-[20%]">
+    <footer className="bg-[#0B1B4D]">
+      <section className="mx-auto flex max-w-7xl flex-col border-b border-gray-600 px-4 py-8 text-sm text-slate-500 sm:px-6">
+        <div className="mx-auto mb-8 flex w-full flex-col gap-8 sm:w-[90%] md:flex-row md:gap-10">
+          <div className="flex flex-col gap-3 md:w-[20%]">
             <div className="flex flex-row gap-3 ">
               <KlinqIcon />
               <p className="text-white font-bold text-xl ">Kliniq</p>
@@ -50,8 +50,8 @@ export function Footer() {
             </p>
           </div>
 
-          <div className="flex flex-row gap-10  w-[70%] ml-auto ">
-            <div className="flex flex-col w-[30%] gap-3 text-white">
+          <div className="grid grid-cols-2 gap-6 sm:grid-cols-4 md:ml-auto md:w-[70%] md:gap-6">
+            <div className="flex flex-col gap-3 text-white">
               <h1 className="text-white font-bold">PATIENTS</h1>
               <p className="text-white font-">Find a clinic</p>
               <p>Specialities</p>
@@ -59,19 +59,19 @@ export function Footer() {
               <p>Log in</p>
             </div>
 
-            <div className="flex flex-col w-[30%] gap-3 text-white">
+            <div className="flex flex-col gap-3 text-white">
               <h1 className="text-white font-bold">CLINICS</h1>
               <p>For clinic</p>
               <p>List your clinic</p>
             </div>
 
-            <div className="flex flex-col w-[30%] gap-3 text-white">
+            <div className="flex flex-col gap-3 text-white">
               <h1 className="text-white font-bold">HELP</h1>
               <p>Help Center</p>
               <p>Contact Us</p>
             </div>
 
-            <div className="flex flex-col w-[30%] gap-3 text-white">
+            <div className="flex flex-col gap-3 text-white">
               <h1 className="text-white font-bold">LEGAL</h1>
               <p>Terms of Service</p>
               <p>Privacy Policy</p>
@@ -81,8 +81,8 @@ export function Footer() {
 
         </div>
 
-        <div className="flex flex-row gap-10 w-[90%] mx-auto items-center justify-between">
-            <div className="flex flex-row gap-3  items-center">
+        <div className="mx-auto flex w-full flex-col items-start justify-between gap-4 sm:w-[90%] sm:flex-row sm:items-center">
+            <div className="flex items-center gap-3">
               <ExclaimIcon />
 
               <p className="text-white">

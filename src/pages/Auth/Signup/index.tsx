@@ -79,7 +79,7 @@ export function SignUpPage() {
 
 
   return (
-    <div className="flex flex-col gap-6 w-[60%] mx-auto mt-10">
+    <div className="mx-auto mt-4 flex w-full max-w-xl flex-col gap-6 sm:mt-10">
       <h1 className="text-3xl font-semibold text-[#000000]">
         Create your Account
       </h1>

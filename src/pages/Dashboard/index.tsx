@@ -1,6 +1,38 @@
 import { useEffect } from "react";
-import { useLocation, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import Home from "../Home";
+
+type Appointment = { clinic: string; doctor: string; date: string; time: string };
+
+function getLatestAppointment(): Appointment | null {
+  try {
+    const appointments = JSON.parse(localStorage.getItem("futureforge-bookings") ?? "[]") as Appointment[];
+    if (appointments.length) return appointments[appointments.length - 1];
+    const previousAppointment = localStorage.getItem("futureforge-upcoming-appointment");
+    return previousAppointment ? JSON.parse(previousAppointment) as Appointment : null;
+  } catch {
+    return null;
+  }
+}
+
+function DashboardAppointmentCard() {
+  const appointment = getLatestAppointment();
+  const patientName = localStorage.getItem("futureforge-name") || "Patient";
+
+  return (
+    <section className="my-6 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
+      <p className="mb-3 text-sm font-semibold text-blue-700">Welcome back, {patientName}</p>
+      {appointment ? <article className="flex flex-wrap items-center justify-between gap-3">
+        <div className="min-w-0">
+          <h2 className="font-bold text-[#10224f]">{appointment.clinic}</h2>
+          <p className="mt-1 text-xs text-slate-600">{appointment.doctor} · {appointment.date} at {appointment.time}</p>
+          <span className="mt-2 inline-block rounded-full bg-blue-50 px-2 py-1 text-[10px] text-blue-800">● Booked</span>
+        </div>
+        <Link to="/appointments" className="shrink-0 rounded-full border border-slate-200 px-4 py-2 text-xs font-semibold text-blue-700">View appointments ›</Link>
+      </article> : <p className="text-sm text-slate-600">No appointments yet. Find a clinic to book your first visit.</p>}
+    </section>
+  );
+}
 
 export function DashboardPage() {
   const location = useLocation();
@@ -13,5 +45,5 @@ export function DashboardPage() {
   }, [location.pathname, location.search, navigate]);
 
   if (localStorage.getItem("futureforge-authenticated") !== "true") return null;
-  return <Home dashboard />;
+  return <Home beforeSearch={<DashboardAppointmentCard />} showEmergencyNotice={false} />;
 }

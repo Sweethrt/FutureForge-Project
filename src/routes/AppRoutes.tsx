@@ -1,4 +1,4 @@
-import { Route, Routes } from "react-router-dom";
+import { Navigate, Route, Routes } from "react-router-dom";
 
 import { MainLayout } from "../layouts/MainLayout";
 import { AboutPage, NotFoundPage } from "../pages";
@@ -7,15 +7,28 @@ import { LoginPage } from "../pages/Auth/Login";
 import {SignUpPage}  from "../pages/Auth/Signup";
 import { BookingPage } from "../pages/Booking";
 import { DashboardPage } from "../pages/Dashboard";
+import { AppointmentsPage as PatientAppointmentsPage } from "../pages/Appointments";
 import AdminLoginPage from "../Admin/adminlogin";
-import { AdminPage } from "../Admin/AdminPage";
+import { AdminLayout } from "../Admin/AdminLayout";
+import { TodayPage } from "../Admin/TodayPage";
+import { AppointmentsPage } from "../Admin/AppointmentsPage";
+import { DoctorsPage } from "../Admin/DoctorsPage";
+import { SchedulePage } from "../Admin/SchedulePage";
+import { ClinicProfilePage } from "../Admin/ClinicProfilePage";
 
 
 
 export function AppRoutes() {
   return (
     <Routes>
-      <Route path="admin/*" element={<AdminPage />} />
+      <Route path="admin" element={<AdminLayout />}>
+        <Route index element={<Navigate to="today" replace />} />
+        <Route path="today" element={<TodayPage />} />
+        <Route path="appointments" element={<AppointmentsPage />} />
+        <Route path="doctors" element={<DoctorsPage />} />
+        <Route path="schedule" element={<SchedulePage />} />
+        <Route path="clinic-profile" element={<ClinicProfilePage />} />
+      </Route>
       <Route element={<MainLayout />}>
         <Route path="admin/login" element={<AdminLoginPage />} />
         {/* <Route index element={<HomePage />} /> */}
@@ -24,6 +37,7 @@ export function AppRoutes() {
         <Route path="signup" element={<SignUpPage />} />
         <Route path="booking" element={<BookingPage />} />
         <Route path="dashboard" element={<DashboardPage />} />
+        <Route path="appointments" element={<PatientAppointmentsPage />} />
         <Route path="*" element={<NotFoundPage />} />
         <Route index element={<Home />} />
       </Route>

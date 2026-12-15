@@ -5,7 +5,7 @@ export function MainLayout() {
   return (
     <div className="flex min-h-screen flex-col bg-[#FDFEFF] text-slate-900">
       <Header />
-      <main className="flex-1 w-full px-6 py-10">
+      <main className="w-full flex-1 px-3 py-6 sm:px-6 sm:py-10">
         <Outlet />
       </main>
       <Footer />
