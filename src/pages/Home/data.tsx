@@ -6,6 +6,8 @@ import { FertilityIcon } from "../../assets/icons/fertility";
 import { GenmedIcon } from "../../assets/icons/genmed";
 import { PediatricIcon } from "../../assets/icons/pediatric";
 
+// EDITABLE HOME PAGE DATA
+// Update these lists to change the specialties, instructions, areas, clinics, doctors, hours, and fees shown on the home and clinic detail pages.
 export const specialities: { title: string; description: string; icon: ReactNode }[] = [
   { title: "Paediatric", description: "For babies and children", icon: <PediatricIcon /> },
   { title: "Dentistry", description: "Teeth and gums", icon: <DentistryIcon /> },

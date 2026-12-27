@@ -8,11 +8,16 @@ import {SignUpPage}  from "../pages/Auth/Signup";
 import { BookingPage } from "../pages/Booking";
 import { DashboardPage } from "../pages/Dashboard";
 import { AppointmentsPage as PatientAppointmentsPage } from "../pages/Appointments";
+import { TooLateToChangePage } from "../pages/Appointments/TooLateToChangePage";
+import { ProfilePage } from "../pages/Profile";
+import { ChangePasswordPage } from "../pages/Profile/ChangePasswordPage";
 import AdminLoginPage from "../Admin/adminlogin";
 import { AdminLayout } from "../Admin/AdminLayout";
 import { TodayPage } from "../Admin/TodayPage";
 import { AppointmentsPage } from "../Admin/AppointmentsPage";
+import { AppointmentDetailPage } from "../Admin/AppointmentDetailPage";
 import { DoctorsPage } from "../Admin/DoctorsPage";
+import { EditDoctorPage } from "../Admin/EditDoctorPage";
 import { SchedulePage } from "../Admin/SchedulePage";
 import { ClinicProfilePage } from "../Admin/ClinicProfilePage";
 
@@ -25,7 +30,9 @@ export function AppRoutes() {
         <Route index element={<Navigate to="today" replace />} />
         <Route path="today" element={<TodayPage />} />
         <Route path="appointments" element={<AppointmentsPage />} />
+        <Route path="appointments/:reference" element={<AppointmentDetailPage />} />
         <Route path="doctors" element={<DoctorsPage />} />
+        <Route path="doctors/:doctorName/edit" element={<EditDoctorPage />} />
         <Route path="schedule" element={<SchedulePage />} />
         <Route path="clinic-profile" element={<ClinicProfilePage />} />
       </Route>
@@ -38,6 +45,9 @@ export function AppRoutes() {
         <Route path="booking" element={<BookingPage />} />
         <Route path="dashboard" element={<DashboardPage />} />
         <Route path="appointments" element={<PatientAppointmentsPage />} />
+        <Route path="appointments/too-late" element={<TooLateToChangePage />} />
+        <Route path="profile" element={<ProfilePage />} />
+        <Route path="profile/change-password" element={<ChangePasswordPage />} />
         <Route path="*" element={<NotFoundPage />} />
         <Route index element={<Home />} />
       </Route>

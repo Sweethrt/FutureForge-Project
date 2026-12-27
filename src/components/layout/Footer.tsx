@@ -1,6 +1,19 @@
 import { ExclaimIcon } from "../../assets/icons/Exclamation";
 import { KlinqIcon } from "../../assets/icons/klinq";
 
+// EDITABLE SHARED FOOTER TEXT
+const footerText = {
+  tagline: "Book clinic viits in lagos , without the wait",
+  columns: [
+    { title: "PATIENTS", links: ["Find a clinic", "Specialities", "How it works", "Log in"] },
+    { title: "CLINICS", links: ["For clinic", "List your clinic"] },
+    { title: "HELP", links: ["Help Center", "Contact Us"] },
+    { title: "LEGAL", links: ["Terms of Service", "Privacy Policy"] },
+  ],
+  emergencyNotice: "Kliniq is not for emergencies. In an emergency, go to the nearest hospital.",
+  copyright: "© 2024 Kliniq",
+};
+
 // const columns = [
 //   {
 //     title: "Patients",
@@ -38,7 +51,7 @@ import { KlinqIcon } from "../../assets/icons/klinq";
 export function Footer() {
   return (
     <footer className="bg-[#0B1B4D]">
-      <section className="mx-auto flex max-w-7xl flex-col border-b border-gray-600 px-4 py-8 text-sm text-slate-500 sm:px-6">
+      <section className="mx-auto flex max-w-7xl flex-col px-4 py-8 text-sm text-slate-500 sm:px-6">
         <div className="mx-auto mb-8 flex w-full flex-col gap-8 sm:w-[90%] md:flex-row md:gap-10">
           <div className="flex flex-col gap-3 md:w-[20%]">
             <div className="flex flex-row gap-3 ">
@@ -46,51 +59,29 @@ export function Footer() {
               <p className="text-white font-bold text-xl ">Kliniq</p>
             </div>
             <p className="text-white">
-              Book clinic viits in lagos , without the wait
+              {footerText.tagline}
             </p>
           </div>
 
           <div className="grid grid-cols-2 gap-6 sm:grid-cols-4 md:ml-auto md:w-[70%] md:gap-6">
-            <div className="flex flex-col gap-3 text-white">
-              <h1 className="text-white font-bold">PATIENTS</h1>
-              <p className="text-white font-">Find a clinic</p>
-              <p>Specialities</p>
-              <p>How it works</p>
-              <p>Log in</p>
-            </div>
-
-            <div className="flex flex-col gap-3 text-white">
-              <h1 className="text-white font-bold">CLINICS</h1>
-              <p>For clinic</p>
-              <p>List your clinic</p>
-            </div>
-
-            <div className="flex flex-col gap-3 text-white">
-              <h1 className="text-white font-bold">HELP</h1>
-              <p>Help Center</p>
-              <p>Contact Us</p>
-            </div>
-
-            <div className="flex flex-col gap-3 text-white">
-              <h1 className="text-white font-bold">LEGAL</h1>
-              <p>Terms of Service</p>
-              <p>Privacy Policy</p>
-            </div>
+            {footerText.columns.map((column) => <div key={column.title} className="flex flex-col gap-3 text-white">
+              <h1 className="text-white font-bold">{column.title}</h1>
+              {column.links.map((label) => <p key={label}>{label}</p>)}
+            </div>)}
           </div>
           
 
         </div>
 
-        <div className="mx-auto flex w-full flex-col items-start justify-between gap-4 sm:w-[90%] sm:flex-row sm:items-center">
+        <div className="mx-auto flex w-full flex-col items-start justify-between gap-4 border-t border-gray-600 pt-6 sm:w-[90%] sm:flex-row sm:items-center">
             <div className="flex items-center gap-3">
               <ExclaimIcon />
 
               <p className="text-white">
-                Kliniq is not for emergencies. In an emergency, go to the
-                nearest hospital.
+                {footerText.emergencyNotice}
               </p>
             </div>
-            <p className="text-white">© 2024 Kliniq</p>
+            <p className="text-white">{footerText.copyright}</p>
           </div>
       </section>
     </footer>

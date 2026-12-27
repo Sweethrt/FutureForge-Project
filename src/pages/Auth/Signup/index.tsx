@@ -2,6 +2,30 @@ import { useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import Button from "../../../components/ui/Button";
 
+// EDITABLE SIGN-UP PAGE TEXT
+const signupPageText = {
+  title: "Create your Account",
+  introduction: "Create an account to continue booking your appointment.",
+  nameLabel: "Full name",
+  namePlaceholder: "Inemesit Francis",
+  emailLabel: "Email",
+  emailPlaceholder: "Inem@gmail.com",
+  phoneLabel: "Phone number",
+  phonePlaceholder: "0123-456-7890",
+  passwordLabel: "Password",
+  passwordPlaceholder: "********",
+  confirmPasswordLabel: "Confirm Password",
+  createAccount: "Create account",
+  existingAccount: "Already have an account?",
+  loginLink: "Log in",
+  errors: {
+    email: "Enter a valid email address",
+    phone: "Enter at least 11 digits",
+    password: "Add at least 8 characters",
+    confirmPassword: "Passwords do not match",
+  },
+};
+
 type FieldProps = {
   label: string;
   type?: string;
@@ -49,16 +73,16 @@ export function SignUpPage() {
   const errors = {
     email: /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
       ? ""
-      : "Enter a valid email address",
+      : signupPageText.errors.email,
     phone: phone.replace(/\D/g, "").length >= 11
       ? ""
-      : "Enter at least 11 digits",
+      : signupPageText.errors.phone,
     password: password.length >= 8
       ? ""
-      : "Add at least 8 characters",
+      : signupPageText.errors.password,
     confirmPassword: confirmPassword === password
       ? ""
-      : "Passwords do not match",
+      : signupPageText.errors.confirmPassword,
   };
 
   const isValid = Object.values(errors).every((e) => e === "");
@@ -74,6 +98,9 @@ export function SignUpPage() {
     localStorage.setItem("futureforge-authenticated", "true");
     const patientName = name.trim().split(/\s+/).filter(Boolean).slice(0, 2).join(" ");
     localStorage.setItem("futureforge-name", patientName || "Patient");
+    localStorage.setItem("futureforge-email", email.trim());
+    localStorage.setItem("futureforge-phone", phone.trim());
+    localStorage.setItem("futureforge-password", password);
     navigate((location.state as { from?: string } | null)?.from ?? "/", { replace: true });
   };
 
@@ -81,15 +108,15 @@ export function SignUpPage() {
   return (
     <div className="mx-auto mt-4 flex w-full max-w-xl flex-col gap-6 sm:mt-10">
       <h1 className="text-3xl font-semibold text-[#000000]">
-        Create your Account
+        {signupPageText.title}
       </h1>
-      <p className="text-sm text-slate-600">Create an account to continue booking your appointment.</p>
+      <p className="text-sm text-slate-600">{signupPageText.introduction}</p>
       <div className="flex flex-col gap-4 w-full ">
-        <p>Full name</p>
+        <p>{signupPageText.nameLabel}</p>
         <div>
           <input
             type="text"
-            placeholder="Inemesit Francis"
+            placeholder={signupPageText.namePlaceholder}
             value={name}
             onChange={(event) => setName(event.target.value)}
             className="border border-gray-300 w-full rounded-md py-2 px-4 focus:ring-2 focus:ring-blue-500 "
@@ -99,44 +126,44 @@ export function SignUpPage() {
 
       <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-4 w-full">
       <Field
-        label="Email"
-        placeholder="Inem@gmail.com"
+        label={signupPageText.emailLabel}
+        placeholder={signupPageText.emailPlaceholder}
         value={email}
         onChange={setEmail}
         onBlur={() => touch("email")}
         error={err("email")}
       />
       <Field
-        label="Phone number"
+        label={signupPageText.phoneLabel}
         type="tel"
-        placeholder="0123-456-7890"
+        placeholder={signupPageText.phonePlaceholder}
         value={phone}
         onChange={setPhone}
         onBlur={() => touch("phone")}
         error={err("phone")}
       />
       <Field
-        label="Password"
+        label={signupPageText.passwordLabel}
         type="password"
-        placeholder="********"
+        placeholder={signupPageText.passwordPlaceholder}
         value={password}
         onChange={setPassword}
         onBlur={() => touch("password")}
         error={err("password")}
       />
       <Field
-        label="Confirm Password"
+        label={signupPageText.confirmPasswordLabel}
         type="password"
-        placeholder="********"
+        placeholder={signupPageText.passwordPlaceholder}
         value={confirmPassword}
         onChange={setConfirmPassword}
         onBlur={() => touch("confirmPassword")}
         error={err("confirmPassword")}
       />
 
-      <Button type="submit">Create account</Button>
+      <Button type="submit">{signupPageText.createAccount}</Button>
     </form>
-    <p className="text-sm text-slate-600">Already have an account? <Link to="/login" state={location.state} className="font-semibold text-blue-700">Log in</Link></p>
+    <p className="text-sm text-slate-600">{signupPageText.existingAccount} <Link to="/login" state={location.state} className="font-semibold text-blue-700">{signupPageText.loginLink}</Link></p>
 
     </div>
   );
