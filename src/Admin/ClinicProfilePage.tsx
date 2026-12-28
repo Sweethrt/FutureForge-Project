@@ -23,6 +23,7 @@ const clinicProfilePageText = {
     area: "Aderiran Ogunsanya",
     localGovernment: "Surulere",
     phone: "08012345601",
+    paymentAccount: { bankName: "", accountNumber: "", accountName: "" },
   },
   specialtyOptions: ["Paediatric", "Dentistry", "ENT (Ear, Nose and Throat)", "Fertility Clinic", "General Medicine", "Eye Clinic (Ophthalmology)"],
   weekdays: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
@@ -44,6 +45,7 @@ type ClinicProfile = {
   area: string;
   localGovernment: string;
   phone: string;
+  paymentAccount: { bankName: string; accountNumber: string; accountName: string };
   specialties: string[];
   openingHours: OpeningHours[];
 };
@@ -56,12 +58,14 @@ function getSavedClinicProfile(): ClinicProfile {
       ...saved,
       specialties: saved?.specialties ?? ["Paediatric", "General Medicine"],
       openingHours: saved?.openingHours ?? clinicProfilePageText.defaultOpeningHours,
+      paymentAccount: { bankName: "", accountNumber: "", accountName: "", ...saved?.paymentAccount },
     };
   } catch {
     return {
       ...clinicProfilePageText.defaultDetails,
       specialties: ["Paediatric", "General Medicine"],
       openingHours: clinicProfilePageText.defaultOpeningHours,
+      paymentAccount: { bankName: "", accountNumber: "", accountName: "" },
     };
   }
 }

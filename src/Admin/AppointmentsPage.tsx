@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { adminAppointments } from "./adminData";
+import { getAllAdminAppointments } from "./adminData";
 
 // EDITABLE ADMIN APPOINTMENTS PAGE TEXT
 const adminAppointmentsText = {
@@ -31,7 +31,7 @@ export function AppointmentsPage() {
         <div className="row head">
           {adminAppointmentsText.columns.map((column) => <span key={column}>{column}</span>)}
         </div>
-        {adminAppointments.map((appointment) => (
+        {getAllAdminAppointments().map((appointment) => (
           <Link className="row appointment-row-link" to={`/admin/appointments/${encodeURIComponent(appointment.reference)}`} key={appointment.reference} aria-label={`Open appointment for ${appointment.patient}`}>
             <b>{appointment.patient}</b>
             <span data-label={adminAppointmentsText.columns[1]}>{appointment.date}</span>

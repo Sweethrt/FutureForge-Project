@@ -18,7 +18,7 @@ const headerText = {
   dashboard: "My dashboard",
   profile: "Patient profile",
   profileAppointment: "Appointment",
-  profileHowItWorks: "How it works",
+  profileHowItWorks: "Health record",
   logout: "Log out",
 };
 
@@ -54,7 +54,7 @@ const logout = () => {
             <div className="hidden flex-row gap-3 md:flex">
               <Button Link="/"> {headerText.findClinic}</Button>
               <Button variant="secondary"> {headerText.speciality} </Button>
-              <Button variant="secondary"> {headerText.howItWorks}</Button>
+              <Button Link="/health-record" variant="secondary"> {headerText.howItWorks}</Button>
             </div>
          )}
 
@@ -62,7 +62,7 @@ const logout = () => {
           <div className="hidden flex-row gap-3 md:flex">
             <Button Link="/">{headerText.findClinic}</Button>
             <Button Link="/appointments" variant="secondary">{headerText.profileAppointment}</Button>
-            <Button Link="/#how-it-works" variant="secondary">{headerText.profileHowItWorks}</Button>
+            <Button Link="/health-record" variant="secondary">{headerText.profileHowItWorks}</Button>
           </div>
         )}
 
@@ -74,6 +74,7 @@ const logout = () => {
                 <Link to="/" onClick={() => setMenuOpen(false)} className="block rounded-lg px-3 py-2.5 hover:bg-slate-100">{headerText.bookAppointment}</Link>
                 <Link to="/appointments" onClick={() => setMenuOpen(false)} className="block rounded-lg px-3 py-2.5 hover:bg-slate-100">{headerText.appointments}</Link>
                 <Link to="/dashboard" onClick={() => setMenuOpen(false)} className="block rounded-lg px-3 py-2.5 hover:bg-slate-100">{headerText.dashboard}</Link>
+                <Link to="/health-record" onClick={() => setMenuOpen(false)} className="block rounded-lg px-3 py-2.5 hover:bg-slate-100">{headerText.howItWorks}</Link>
                 <Link to="/profile" onClick={() => setMenuOpen(false)} className="block rounded-lg px-3 py-2.5 hover:bg-slate-100">{headerText.profile}</Link>
                 <div className="my-1 border-t border-slate-100" />
                 <button type="button" onClick={logout} className="w-full rounded-lg px-3 py-2.5 text-left text-red-700 hover:bg-red-50">{headerText.logout}</button>

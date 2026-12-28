@@ -10,6 +10,7 @@ import { DashboardPage } from "../pages/Dashboard";
 import { AppointmentsPage as PatientAppointmentsPage } from "../pages/Appointments";
 import { TooLateToChangePage } from "../pages/Appointments/TooLateToChangePage";
 import { ProfilePage } from "../pages/Profile";
+import { HealthRecordPage } from "../pages/HealthRecord";
 import { ChangePasswordPage } from "../pages/Profile/ChangePasswordPage";
 import AdminLoginPage from "../Admin/adminlogin";
 import { AdminLayout } from "../Admin/AdminLayout";
@@ -47,6 +48,9 @@ export function AppRoutes() {
         <Route path="appointments" element={<PatientAppointmentsPage />} />
         <Route path="appointments/too-late" element={<TooLateToChangePage />} />
         <Route path="profile" element={<ProfilePage />} />
+        <Route path="health-record" element={<HealthRecordPage />} />
+        <Route path="health-record/:view" element={<HealthRecordPage />} />
+        <Route path="health-record/note/:noteId" element={<HealthRecordPage />} />
         <Route path="profile/change-password" element={<ChangePasswordPage />} />
         <Route path="*" element={<NotFoundPage />} />
         <Route index element={<Home />} />

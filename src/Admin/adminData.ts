@@ -26,6 +26,48 @@ export type AdminAppointment = {
   reason: string;
 };
 
+export type SubmittedBooking = AdminAppointment & {
+  clinic: string;
+  fee: string;
+  payerName?: string;
+  paymentStatus?: string;
+  receiptName?: string;
+  receiptType?: string;
+  receiptData?: string;
+};
+
+export function getSubmittedBookings(): SubmittedBooking[] {
+  try {
+    const bookings = JSON.parse(localStorage.getItem("futureforge-bookings") ?? "[]") as Array<Record<string, string>>;
+    return bookings.map((booking) => ({
+      patient: booking.payerName || "Patient",
+      phone: "",
+      email: "",
+      date: booking.date,
+      time: booking.time,
+      doctor: booking.doctor,
+      specialty: booking.specialty || "",
+      reference: booking.reference,
+      reason: booking.reason || "Not given",
+      clinic: booking.clinic,
+      fee: booking.fee,
+      payerName: booking.payerName,
+      paymentStatus: booking.paymentStatus,
+      receiptName: booking.receiptName,
+      receiptType: booking.receiptType,
+      receiptData: booking.receiptData,
+    }));
+  } catch {
+    return [];
+  }
+}
+
+export function getAllAdminAppointments(): AdminAppointment[] {
+  const submitted = getSubmittedBookings();
+  const submittedReferences = new Set(submitted.map((booking) => booking.reference));
+  return [...submitted, ...adminAppointments.filter((appointment) => !submittedReferences.has(appointment.reference))];
+}
+
 const patientContacts: Record<string, { phone: string; email: string }> = {
   "Bisi Alade": { phone: "08040000000", email: "bisi.alade@example.com" },
   "Fatima Sani": { phone: "08040000001", email: "fatima.sani@example.com" },

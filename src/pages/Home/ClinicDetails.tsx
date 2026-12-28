@@ -8,7 +8,7 @@ type ClinicDetailsProps = {
   onBack: () => void;
 };
 
-// EDITABLE CLINIC DETAILS TEXT
+
 const clinicDetailsText = {
   backToResults: "Back to results",
   emergencyTitle: "Clinic is not for emergencies.",
