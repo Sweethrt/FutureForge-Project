@@ -1,5 +1,6 @@
 import { ExclaimIcon } from "../../assets/icons/Exclamation";
 import { KlinqIcon } from "../../assets/icons/klinq";
+import { Link } from "react-router-dom";
 
 // EDITABLE SHARED FOOTER TEXT
 const footerText = {
@@ -66,7 +67,11 @@ export function Footer() {
           <div className="grid grid-cols-2 gap-6 sm:grid-cols-4 md:ml-auto md:w-[70%] md:gap-6">
             {footerText.columns.map((column) => <div key={column.title} className="flex flex-col gap-3 text-white">
               <h1 className="text-white font-bold">{column.title}</h1>
-              {column.links.map((label) => <p key={label}>{label}</p>)}
+              {column.links.map((label) => label === "Privacy Policy" ? (
+                <Link key={label} to="/privacy" className="text-white hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+                  {label}
+                </Link>
+              ) : <p key={label}>{label}</p>)}
             </div>)}
           </div>
           

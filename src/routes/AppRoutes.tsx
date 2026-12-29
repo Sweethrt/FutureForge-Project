@@ -21,6 +21,7 @@ import { DoctorsPage } from "../Admin/DoctorsPage";
 import { EditDoctorPage } from "../Admin/EditDoctorPage";
 import { SchedulePage } from "../Admin/SchedulePage";
 import { ClinicProfilePage } from "../Admin/ClinicProfilePage";
+import { PrivacyPolicyPage } from "../pages/PrivacyPolicy";
 
 
 
@@ -41,6 +42,7 @@ export function AppRoutes() {
         <Route path="admin/login" element={<AdminLoginPage />} />
         {/* <Route index element={<HomePage />} /> */}
         <Route path="about" element={<AboutPage />} />
+        <Route path="privacy" element={<PrivacyPolicyPage />} />
         <Route path="login" element={<LoginPage />} />
         <Route path="signup" element={<SignUpPage />} />
         <Route path="booking" element={<BookingPage />} />
