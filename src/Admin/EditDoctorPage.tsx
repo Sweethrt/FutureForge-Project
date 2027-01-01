@@ -2,7 +2,7 @@ import { useState, type FormEvent } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { doctors } from "./adminData";
 
-// EDITABLE ADMIN EDIT DOCTOR PAGE TEXT
+
 const editDoctorPageText = {
   doctorsBreadcrumb: "Doctors",
   title: "Edit doctor",

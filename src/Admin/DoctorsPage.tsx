@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { doctors } from "./adminData";
 
-// EDITABLE ADMIN DOCTORS PAGE TEXT
+
 const doctorsPageText = {
   columns: ["Doctor", "Specialty", "Hours", "Fee", "Edit", "Schedule"],
   editAction: "Edit",

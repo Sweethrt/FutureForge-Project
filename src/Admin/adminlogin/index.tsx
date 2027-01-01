@@ -1,13 +1,9 @@
 import { useState, type FormEvent } from "react";
-import { clinics } from "../../pages/Home/data";
 import { useNavigate } from "react-router-dom";
 
 const adminLoginPageText = {
   title: "Sign in to your clinic",
   description: "For clinic staff. Manage doctors, times and bookings.",
-  infoTitle: "Clinic logins",
-  infoMessage: "Each clinic has its own login. Pick one to fill in the form.",
-  clinicLabel: "Choose a clinic",
   emailLabel: "Work email",
   passwordLabel: "Password",
   hidePassword: "Hide",
@@ -19,7 +15,6 @@ const adminLoginPageText = {
 
 export function AdminLoginPage() {
   const navigate = useNavigate();
-  const [clinic, setClinic] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
@@ -59,42 +54,6 @@ export function AdminLoginPage() {
         <p className="mt-2 text-sm leading-6 text-[#52617b]">
           {adminLoginPageText.description}
         </p>
-
-        <div className="mt-6 rounded-lg border border-[#d5e2ff] bg-[#eaf1ff] p-4">
-          <div className="flex items-start gap-2">
-            <span
-              aria-hidden="true"
-              className="mt-px flex size-4 shrink-0 items-center justify-center rounded-full border border-[#3562ff] text-[10px] font-bold text-[#3562ff]"
-            >
-              i
-            </span>
-            <div className="w-full">
-              <p className="text-xs font-bold">
-                {adminLoginPageText.infoTitle}
-              </p>
-              <p className="mt-1 text-[11px] leading-4">
-                {adminLoginPageText.infoMessage}
-              </p>
-              <label className="sr-only" htmlFor="admin-clinic-select">
-                {adminLoginPageText.clinicLabel}
-              </label>
-              <select
-                id="admin-clinic-select"
-                required
-                value={clinic}
-                onChange={(event) => setClinic(event.target.value)}
-                className="mt-3 h-11 w-full rounded-md border border-[#dbe3f1] bg-white px-3 text-sm text-[#10224f] outline-none focus:border-[#3562ff] focus:ring-2 focus:ring-[#3562ff]/20"
-              >
-                <option value="">{adminLoginPageText.clinicLabel}</option>
-                {clinics.map((item) => (
-                  <option key={item.name} value={item.name}>
-                    {item.name}
-                  </option>
-                ))}
-              </select>
-            </div>
-          </div>
-        </div>
 
         <form onSubmit={handleSubmit} className="mt-6 space-y-5">
           <label

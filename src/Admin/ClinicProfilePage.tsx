@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from "react";
 import { Link } from "react-router-dom";
 
-// EDITABLE ADMIN CLINIC PROFILE PAGE TEXT AND DEFAULTS
+
 const clinicProfilePageText = {
   title: "Clinic profile",
   viewClinicPage: "View clinic page",

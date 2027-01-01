@@ -2,7 +2,7 @@ import { useState, type FormEvent } from "react";
 import { Link, useParams } from "react-router-dom";
 import { adminAppointments, getSubmittedBookings } from "./adminData";
 
-// EDITABLE ADMIN APPOINTMENT DETAIL PAGE TEXT
+
 const appointmentDetailText = {
   appointmentsBreadcrumb: "Appointments",
   visitHeading: "Visit",

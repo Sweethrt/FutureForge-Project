@@ -9,7 +9,7 @@ const links = [
   ["Clinic profile", "/admin/clinic-profile"],
 ];
 
-// EDITABLE ADMIN LAYOUT TEXT
+
 const adminLayoutText = {
   clinicLabel: "Clinic",
   clinicName: "Harbour Family Clinic",

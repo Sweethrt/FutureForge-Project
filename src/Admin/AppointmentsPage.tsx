@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { getAllAdminAppointments } from "./adminData";
 
-// EDITABLE ADMIN APPOINTMENTS PAGE TEXT
+
 const adminAppointmentsText = {
   filters: "Date    mm/dd/yy    Doctor    All    Status    All",
   columns: ["Patient", "Date", "Time", "Doctor", "Reference", "Status", "Action"],

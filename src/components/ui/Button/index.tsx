@@ -37,7 +37,7 @@ const sizeClasses: Record<ButtonSize, string> = {
   icon: 'size-10 rounded-lg p-0',
 };
 
-/** A reusable, accessible button with consistent variants and sizing. */
+
 const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button(
   {
     children,

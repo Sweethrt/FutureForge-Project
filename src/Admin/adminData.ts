@@ -1,5 +1,4 @@
-// EDITABLE ADMIN DEMO DATA
-// Change these arrays to update the sample patient visits and doctors shown in the clinic admin pages.
+
 export const visits = [
   "Bisi Alade",
   "Fatima Sani",
