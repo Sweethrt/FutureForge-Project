@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import Button from "../../../components/ui/Button";
+import { usePatientRegistrationMutation } from "../../../store/services/authapi";
 
-// EDITABLE SIGN-UP PAGE TEXT
 const signupPageText = {
   title: "Create your Account",
   introduction: "Create an account to continue booking your appointment.",
@@ -58,6 +58,7 @@ function Field({ label, type = "text", placeholder, value, onChange, onBlur, err
 }
 
 export function SignUpPage() {
+  const [register] = usePatientRegistrationMutation();
   const location = useLocation();
   const navigate = useNavigate();
   const [email, setEmail] = useState("");
@@ -66,6 +67,8 @@ export function SignUpPage() {
   const [confirmPassword, setConfirmPassword] = useState("");
   const [name, setName] = useState("");
   const [touched, setTouched] = useState<Record<string, boolean>>({});
+  const [submitError, setSubmitError] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   const touch = (name: string) => setTouched((t) => ({ ...t, [name]: true }));
 
@@ -90,18 +93,50 @@ export function SignUpPage() {
   // Only show an error once the field has been touched
   const err = (name: keyof typeof errors) => (touched[name] ? errors[name] : "");
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const getRegistrationErrorMessage = (error: unknown) => {
+    if (typeof error === "object" && error !== null && "data" in error) {
+      const data = error.data;
+      if (typeof data === "object" && data !== null) {
+        for (const key of ["message", "detail", "error"]) {
+          const value = (data as Record<string, unknown>)[key];
+          if (typeof value === "string") return value;
+        }
+      }
+    }
+    return "We couldn't create your account. Please check your details and try again.";
+  };
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    // Reveal all errors if the user submits too early
-    setTouched({ email: true, phone: true, password: true, confirmPassword: true });
-    if (!isValid) return;
-    localStorage.setItem("futureforge-authenticated", "true");
-    const patientName = name.trim().split(/\s+/).filter(Boolean).slice(0, 2).join(" ");
-    localStorage.setItem("futureforge-name", patientName || "Patient");
-    localStorage.setItem("futureforge-email", email.trim());
-    localStorage.setItem("futureforge-phone", phone.trim());
-    localStorage.setItem("futureforge-password", password);
-    navigate((location.state as { from?: string } | null)?.from ?? "/", { replace: true });
+
+    setTouched({ name: true, email: true, phone: true, password: true, confirmPassword: true });
+    setSubmitError("");
+    if (!name.trim() || !isValid) return;
+
+    const payload = {
+      full_name: name.trim(),
+      email: email.trim(),
+      phone: phone.trim(),
+      password: password,
+    };
+
+    setIsSubmitting(true);
+    try {
+      await register(payload).unwrap();
+      const from = (location.state as { from?: string } | null)?.from;
+      navigate("/login", {
+        replace: true,
+        state: {
+          ...(typeof location.state === "object" && location.state ? location.state : {}),
+          from,
+          notice: "Your account has been created. Please log in.",
+        },
+      });
+    } catch (error) {
+      setSubmitError(getRegistrationErrorMessage(error));
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
 
@@ -111,20 +146,20 @@ export function SignUpPage() {
         {signupPageText.title}
       </h1>
       <p className="text-sm text-slate-600">{signupPageText.introduction}</p>
-      <div className="flex flex-col gap-4 w-full ">
+      <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-4 w-full">
+      <div className="flex flex-col gap-2 w-full">
         <p>{signupPageText.nameLabel}</p>
-        <div>
-          <input
-            type="text"
-            placeholder={signupPageText.namePlaceholder}
-            value={name}
-            onChange={(event) => setName(event.target.value)}
-            className="border border-gray-300 w-full rounded-md py-2 px-4 focus:ring-2 focus:ring-blue-500 "
-          />
-        </div>
+        <input
+          type="text"
+          placeholder={signupPageText.namePlaceholder}
+          value={name}
+          onChange={(event) => setName(event.target.value)}
+          required
+          className="border border-gray-300 w-full rounded-md py-2 px-4 focus:ring-2 focus:ring-blue-500"
+        />
+        {!name.trim() && touched.name && <p className="text-red-500 text-sm">Enter your full name</p>}
       </div>
 
-      <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-4 w-full">
       <Field
         label={signupPageText.emailLabel}
         placeholder={signupPageText.emailPlaceholder}
@@ -161,7 +196,10 @@ export function SignUpPage() {
         error={err("confirmPassword")}
       />
 
-      <Button type="submit">{signupPageText.createAccount}</Button>
+      {submitError && <p role="alert" className="text-sm text-red-600">{submitError}</p>}
+      <Button type="submit" loading={isSubmitting} disabled={isSubmitting}>
+        {isSubmitting ? "Creating account..." : signupPageText.createAccount}
+      </Button>
     </form>
     <p className="text-sm text-slate-600">{signupPageText.existingAccount} <Link to="/login" state={location.state} className="font-semibold text-blue-700">{signupPageText.loginLink}</Link></p>
 

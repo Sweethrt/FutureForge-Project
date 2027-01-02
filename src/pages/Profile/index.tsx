@@ -97,6 +97,8 @@ export function ProfilePage() {
 
   const logout = () => {
     localStorage.removeItem("futureforge-authenticated");
+    localStorage.removeItem("futureforge-access-token");
+    localStorage.removeItem("futureforge-email");
     localStorage.removeItem("futureforge-name");
     navigate("/", { replace: true });
   };
